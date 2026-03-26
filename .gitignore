@@ -27,6 +27,7 @@ sccprj/
 codegen/
 
 # Cache files
+resources/project
 *.slxc
 
 # Cloud based storage dotfile
