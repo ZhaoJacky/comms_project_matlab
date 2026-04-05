@@ -2,6 +2,8 @@ import image_funcs.*
 import channel_funcs.*
 import modulation_funcs.*
 
+% hello world
+
 % Question 1
 
 Fs = 32;
