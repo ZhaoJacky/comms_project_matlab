@@ -12,7 +12,7 @@ Outputs:
  * X1: frequency response [decibels]
 %}
 function [t1, x1, X1] = calc_g1(samp_rate, T, n)
-    t1 = linspace(0, T, samp_rate);
+    t1 = linspace(0, T, samp_rate+1);
     t1 = t1(1:end-1);
     x1 = sin(pi/T * t1);
     x1 = x1 / norm(x1);

@@ -77,7 +77,7 @@ grid on;
 % Plots the frequency response of the half-sine modulated bits.
 Hs_bits_freq = fftshift(fft(hs_bits, N));
 figure;
-plot(f, 20*log10(abs(Hs_bits_freq)))
+plot(f, 20*log10(abs(Hs_bits_freq)));
 xlabel('Frequency (Hz)')
 ylabel('Magnitude (dB)')
 title('Magnitude Response of Half-Sine Modulated Bit Stream')
@@ -92,7 +92,7 @@ grid on;
 % Plots the frequency response of the SRRC modulated bits.
 srrc_bits_freq = fftshift(fft(srrc_bits, N));
 figure;
-plot(f, 20*log10(abs(srrc_bits_freq)))
+plot(f, 20*log10(abs(srrc_bits_freq)));
 xlabel('Frequency (Hz)')
 ylabel('Magnitude (dB)')
 title('Magnitude Response of SRRC Modulated Bit Stream')
@@ -108,10 +108,9 @@ grid on;
 % Question 4
 
 % Plots the eydiagram for the half-sine modulated signal.
-eyediagram(hs_bits, Fs, Fs, Fs/2);
+eyediagram(hs_bits, Fs, T, Fs/2);
 % Plots the eye diagram for the SRRC modulated signal.
-eyediagram(srrc_bits, Fs, Fs, Fs/2);
-
+eyediagram(srrc_bits, Fs, T);
 
 % Question 5
 h_upsampled = channel(Fs, true);
