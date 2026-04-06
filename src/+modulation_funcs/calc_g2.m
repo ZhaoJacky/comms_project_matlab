@@ -18,5 +18,4 @@ function [t2, x2, X2] = calc_g2(Fs, T, n, K, alpha)
     x2 = x2 / norm(x2);
     X2 = fft(x2, n);
     t2 = (0:length(x2)-1) / Fs;
-
 end

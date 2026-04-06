@@ -10,10 +10,11 @@ Inputs:
 Notes: will likely merge into a more general plotting function once that is
        necessary.
 %}
-function [ ] = plot_single(x, y, plot_title, plot_xlabel, plot_ylabel)
+function [ ] = plot_single(x, y, plt_title, plt_xlabel, plt_ylabel)
     figure;
     plot(x, y);
-    title(plot_title);
-    xlabel(plot_xlabel);
-    ylabel(plot_ylabel);
+    title(plt_title);
+    xlabel(plt_xlabel);
+    ylabel(plt_ylabel);
     grid on;
+end
