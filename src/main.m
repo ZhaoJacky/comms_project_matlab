@@ -47,6 +47,7 @@ for alpha = alpha_list
     plot_single(f, angle(X2), sprintf('Phase Response of SRRC Pulse (K=%d, alpha=%.2f)', K_val, alpha), 'Frequency (Hz)', 'Phase (radians)');
 end
 
+
 % Question 2
 
 randbits = randi([0, 1], 1, 1000);
@@ -70,12 +71,13 @@ ylabel('Amplitude');
 title('SRRC Modulated Bits');
 grid on;
 
+
 % Question 3
 
 % Plots the frequency response of the half-sine modulated bits.
 Hs_bits_freq = fftshift(fft(hs_bits, N));
 figure;
-plot(f, 20*log10(Hs_bits_freq))
+plot(f, 20*log10(abs(Hs_bits_freq)))
 xlabel('Frequency (Hz)')
 ylabel('Magnitude (dB)')
 title('Magnitude Response of Half-Sine Modulated Bit Stream')
@@ -90,7 +92,7 @@ grid on;
 % Plots the frequency response of the SRRC modulated bits.
 srrc_bits_freq = fftshift(fft(srrc_bits, N));
 figure;
-plot(f, 20*log10(srrc_bits_freq))
+plot(f, 20*log10(abs(srrc_bits_freq)))
 xlabel('Frequency (Hz)')
 ylabel('Magnitude (dB)')
 title('Magnitude Response of SRRC Modulated Bit Stream')
@@ -102,9 +104,14 @@ ylabel('Phase (radians)');
 title('Phase Response of SRRC Modulated Bit Stream');
 grid on;
 
+
 % Question 4
 
 % Plots the eydiagram for the half-sine modulated signal.
-eyediagram(hs_bits, 32, 32, 16);
+eyediagram(hs_bits, Fs, Fs, Fs/2);
 % Plots the eye diagram for the SRRC modulated signal.
-eyediagram(srrc_bits, 32, 32, 16);
+eyediagram(srrc_bits, Fs, Fs, Fs/2);
+
+
+% Question 5
+h_upsampled = channel(Fs, true);
