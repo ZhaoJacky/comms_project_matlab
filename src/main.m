@@ -50,7 +50,7 @@ end
 
 % Question 2
 
-randbits = randi([0, 1], 1, 1000);
+randbits = randi([0, 1], 1, 10);
 [time_vec, hs_bits] = mod_hs(x1, randbits, 1);
 
 % Plots the half-sine modulated bits.

@@ -14,8 +14,10 @@ Outputs:
  * X2: frequency response [decibels]
 %}
 function [t2, x2, X2] = calc_g2(Fs, T, n, K, alpha)
-    x2 = rcosdesign(alpha, 2*K, Fs*T, 'sqrt');
+    t2 = linspace(-K*T, K*T, 2*K*Fs+1);
+    t2 = t2(1:end-1);
+    x2 = rcosdesign(alpha, 2*K, Fs*T);
+    x2 = x2(1:end-1);
     x2 = x2 / norm(x2);
     X2 = fft(x2, n);
-    t2 = (0:length(x2)-1) / Fs;
 end
