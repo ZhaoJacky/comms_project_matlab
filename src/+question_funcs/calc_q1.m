@@ -1,4 +1,3 @@
-
 %{
 Name: calc_q1
 Purpose: Performs calculations for question 1.

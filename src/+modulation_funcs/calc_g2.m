@@ -20,5 +20,5 @@ function [t2, x2, X2] = calc_g2(Fs, T, N, K, alpha)
     x2 = rcosdesign(alpha, 2*K, Fs*T);
     x2 = x2(1:end-1);
     x2 = x2 / norm(x2);
-    X2 = fft(x2, N);
+    X2 = fftshift(fft(x2, N));
 end

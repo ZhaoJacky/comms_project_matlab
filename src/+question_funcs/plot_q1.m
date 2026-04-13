@@ -1,0 +1,23 @@
+%{
+Name: plot_q1
+Purpose: Creates plots for question 1.
+Inputs:
+ * f: frequency array [Hz]
+ * t1: time array for half-sine pulse [s]
+ * x1: impulse response for half-sine pulse [V]
+ * X1: shifted frequency response for half-sine pulse [V]
+ * t2: time array for SRRC pulse [s]
+ * x2: impulse response for SRRC pulse [V]
+ * X2: shifted frequency response for SRRC pulse [V]
+%}
+function [ ] = plot_q1(f, t1, x1, X1, t2, x2, X2)
+    import plot_funcs.*
+
+    title = "half-sine pulse function";
+    plot_imp(t1, x1, title, "x1(t)");
+    plot_freq(f, X1, title, "X1(t)");
+
+    title = "SRRC pulse function";
+    plot_imp(t2, x2, title, "x2(t)");
+    plot_freq(f, X2, title, "X2(t)");
+end

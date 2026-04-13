@@ -11,6 +11,7 @@ alpha = 0.5;
 
 % Questions
 [t1, x1, X1, t2, x2, X2] = calc_q1(Fs, T, N, K, alpha);
+plot_q1(f, t1, x1, X1, t2, x2, X2);
 
 %{ 
 Question 2
