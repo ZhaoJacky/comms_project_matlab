@@ -11,6 +11,6 @@ function [ ] = plot_q2(t1, g1, t2, g2)
     import plot_funcs.*
 
     title_fmt = "%s modulated bits";
-    plot_time(t1, g1, compose(title_fmt, "Half-sine"), "g1(t)");
-    plot_time(t2, g2, compose(title_fmt, "SRRC pulse function"), "g2(t)");
+    plot_time(t1, g1, compose(title_fmt, "Half-sine"), "Amplitude");
+    plot_time(t2, g2, compose(title_fmt, "SRRC pulse function"), "Amplitude");
 end

@@ -6,9 +6,8 @@ Inputs:
  * f: frequency array [Hz]
  * H: shifted frequency response [V]
  * title: function name to use for title
- * ylabel: function name to use for ylabel
 %}
-function [ ] = plot_freq(f, H, title, ylabel)
+function [ ] = plot_freq(f, H, title)
     import plot_funcs.*
 
     x = {{f}, {f}};
@@ -24,8 +23,8 @@ function [ ] = plot_freq(f, H, title, ylabel)
     xlabels = {xlabel, xlabel};
 
     ylabels = {
-        {compose("|%s| [dB]", ylabel)};
-        {compose("arg(%s) [rads]", ylabel)};
+        {"Magnitude [dB]"};
+        {"Phase [rads]"};
     };
 
     make_fig(2, 1, x, y, titles, xlabels, ylabels);
