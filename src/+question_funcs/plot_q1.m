@@ -13,11 +13,13 @@ Inputs:
 function [ ] = plot_q1(f, t1, x1, X1, t2, x2, X2)
     import plot_funcs.*
 
+    title_fmt = "Impulse response of %s";
+
     title = "half-sine pulse function";
-    plot_imp(t1, x1, title, "x1(t)");
+    plot_time(t1, x1, compose(title_fmt, title), "x1(t)");
     plot_freq(f, X1, title, "X1(t)");
 
     title = "SRRC pulse function";
-    plot_imp(t2, x2, title, "x2(t)");
+    plot_time(t2, x2, compose(title_fmt, title), "x2(t)");
     plot_freq(f, X2, title, "X2(t)");
 end

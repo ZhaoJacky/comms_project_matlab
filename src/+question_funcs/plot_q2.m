@@ -1,0 +1,16 @@
+%{
+Name: plot_q2
+Purpose: Creates plots for question 2.
+Inputs:
+ * t1: time array for half-sine pulse [s]
+ * g1: modulated bits for half-sine pulse [V]
+ * t2: time array for SRRC pulse [s]
+ * g2: modulated bits for SRRC pulse [V]
+%}
+function [ ] = plot_q2(t1, g1, t2, g2)
+    import plot_funcs.*
+
+    title_fmt = "%s modulated bits";
+    plot_time(t1, g1, compose(title_fmt, "Half-sine"), "g1(t)");
+    plot_time(t2, g2, compose(title_fmt, "SRRC pulse function"), "g2(t)");
+end

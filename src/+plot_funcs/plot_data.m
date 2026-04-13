@@ -13,7 +13,6 @@ Inputs:
 %}
 function [ ] = plot_data(x, y, plt_title, plt_xlabel, plt_ylabel)
     % plot data
-    disp(x);
     for ii = 1:length(x)
         plot(x{ii}, y{ii});
     end
