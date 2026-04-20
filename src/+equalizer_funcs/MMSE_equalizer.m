@@ -12,7 +12,6 @@ Outputs:
  * t: Time vector of the impulse response.
  * mmse_H: Frequency response of the MMSE equalizer.
  * f: Frequency vector of the frequency response.
-
 %}
 function [mmse_h, t, mmse_H, f] = MMSE_equalizer(channel_imp, noise_power, N, fs)
     [H, f] = freqz(channel_imp, 1, N*2, fs, 'whole');
