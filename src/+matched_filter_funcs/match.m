@@ -1,5 +1,5 @@
 %{
-Name: matched_g1
+Name: match
 Purpose: Returns the matched filter impulse response given a pulse
 shaping function.
 Input: The pulse shaping function impulse response array.
