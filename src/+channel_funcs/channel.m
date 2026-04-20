@@ -4,7 +4,8 @@ Purpose: Returns an up-sampled impulse response and plots the
 frequency response of the channel.
 Input: The samples per bit rate and a boolean of whether the plots should
 be generated.
-Output: An up-sampled array of the impulse response.
+Output: An up-sampled array of the impulse response and the frequency
+response of the channel.
 %}
 function [h_upsampled, H, f] = channel(samp_rate)
     % Define the coefficients of the impulse response in an array.
