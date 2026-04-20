@@ -1,16 +1,19 @@
-function [outputArg1,outputArg2] = ZF_equalizer(inputArg1,inputArg2)
-%ZF_EQUALIZER Summary of this function goes here
-%   Detailed explanation goes here
-arguments (Input)
-    inputArg1
-    inputArg2
-end
-
-arguments (Output)
-    outputArg1
-    outputArg2
-end
-
-outputArg1 = inputArg1;
-outputArg2 = inputArg2;
+%{
+Name: ZF_equalizer
+Purpose: Takes the frequency response for a channel and calculates the
+frequency response and impulse response of its respective Zero-Forcing 
+Equalizer.
+Inputs:
+ * channel_imp: Impulse response of the channel.
+ * N: Number of taps.
+ * fs: Sampling Frequency
+Outputs:
+ * zf_h: Impulse response of the Zero-Forcing Equalizer
+ * zf_H: Frequency response of the Zero-Forcing Equalizer
+ * f: Frequency axis of the frequency response.
+ * t: Time axis for the impulse response.
+%}
+function [zf_h, t, zf_H, f] = ZF_equalizer(channel_imp, N, fs)
+    [zf_H, f] = freqz(1, channel_imp, N, fs);
+    [zf_h, t] = impz(1, channel_imp, N, fs);
 end
