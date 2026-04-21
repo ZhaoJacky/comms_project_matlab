@@ -14,7 +14,7 @@ Outputs:
  * f: Frequency vector of the frequency response.
 %}
 function [mmse_h, t, mmse_H, f] = MMSE_equalizer(channel_imp, noise_power, N, fs)
-    [H, f] = freqz(channel_imp, 1, N*2, fs, 'whole');
+    [H, f] = freqz(channel_imp, 1, N, fs, 'whole');
     mmse_H = conj(H) ./ (abs(H).^2 + noise_power);
     mmse_h = ifft(mmse_H);
     t = (0:length(mmse_h)-1) / fs;
