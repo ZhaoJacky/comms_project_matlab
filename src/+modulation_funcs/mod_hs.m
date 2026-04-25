@@ -10,5 +10,6 @@ function [time_vec, mod_hs_sig] = mod_hs(hs_sig, bits, T)
 
     % Modulates the bit stream with the half-sine pulse.
     mod_hs_sig = kron(symbols, hs_sig);
+    
     time_vec = linspace(0, length(bits)*T, length(mod_hs_sig));
 end

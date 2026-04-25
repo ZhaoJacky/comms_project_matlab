@@ -14,5 +14,11 @@ function [time_vec, mod_srrc_sig] = mod_srrc(srrc_sig, bits, T)
 
     % Modulates the bit stream with the SRRC pulse.
     mod_srrc_sig = conv(impulse_train, srrc_sig, 'same');
+
+    % Trim the modulated signal to account for transients.
+    trim = floor((length(srrc_sig) - 1) / 2);
+    trim = floor(trim / 32) * 32;
+    mod_srrc_sig = mod_srrc_sig(trim+1:end-trim);
+
     time_vec = linspace(0, length(bits)*T, length(mod_srrc_sig));
 end
