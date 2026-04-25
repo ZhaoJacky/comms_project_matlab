@@ -12,9 +12,12 @@ Outputs:
 %}
 function outputSig = apply_MMSE(channel_imp, noise_power, fs, signal)
     import equalizer_funcs.*
-    
-    signal_len = length(signal);
-    [~, ~, mmse_H, ~] = MMSE_equalizer(channel_imp, noise_power, signal_len, fs);
-    fftsig = fft(signal);
-    outputSig = ifft(mmse_H(:).' .* fftsig(:).');
+
+    L = length(signal);
+    N = 2^nextpow2(2*L); 
+    [~, ~, mmse_H, ~] = MMSE_equalizer(channel_imp, noise_power, N, fs);
+
+    fftsig = fft(signal, N);
+    y = ifft(mmse_H(:).' .* fftsig(:).');
+    outputSig = y(1:L);     
 end
