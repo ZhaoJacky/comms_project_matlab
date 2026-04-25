@@ -64,30 +64,33 @@ filtered_sig2 = filtered_sig2(trim_srrc+1:end-trim_srrc);
 % title("Eyediagram After SRRC Matched Filtering (2 Bit Duration)")
 
 % Create the impulse and frequency response for the zero-forcing equalizer.
-[zf_h, zf_t, zf_H, zf_f] = ZF_equalizer(h_channel, 2^16, Fs);
+% [zf_h, zf_t, zf_H, zf_f] = ZF_equalizer(h_channel, 2^16, Fs);
 
 % plot_freq(zf_f, zf_H, 'Zero-Forcing Equalizer');
 % plot_time(zf_t, zf_h, 'Impulse Response of Zero-Forcing Equalizer', 'Amplitude');
 
-zf_h = zf_h(1:16000);
+% zf_h = zf_h(1:16000);
+% 
+% zf_filteredsig1 = filter(zf_h, 1, filtered_sig1);
+% zf_filteredsig2 = filter(zf_h, 1, filtered_sig2);
+% 
+% zf_filteredsig1 = zf_filteredsig1(16000:end-100);
+% zf_filteredsig2 = zf_filteredsig2(16000:end-100);
+% 
+% eyediagram(zf_filteredsig1, 32, 1, 16);
+% title('Eyediagram of Half-Sine After ZF-Equalizer (Noise=0.1)')
+% eyediagram(zf_filteredsig2, 32, 1);
+% title('Eyediagram of SRRC After ZF-Equalizer (Noise=0.1)')
 
-zf_filteredsig1 = filter(zf_h, 1, filtered_sig1);
-zf_filteredsig2 = filter(zf_h, 1, filtered_sig2);
+[mmse_h, t, mmse_H, mmse_f] = MMSE_equalizer(h_channel, 0, 2^16, Fs);
+plot_freq(mmse_f, mmse_H, 'MMSE Equalizer')
+plot_time(t, mmse_h, 'Impulse Response of MMSE Equalizer', 'Amplitude');
 
-eyediagram(zf_filteredsig1, 32, 1, 16);
-eyediagram(zf_filteredsig2, 32, 1);
+mmse1 = apply_MMSE(h_channel, 0, Fs, filtered_sig1);
+mmse2 = apply_MMSE(h_channel, 0, Fs, filtered_sig2);
 
-% [mmse_h, t, mmse_H, mmse_f] = MMSE_equalizer(h_channel, 0.001, 2^16, Fs);
-% plot_freq(mmse_f, mmse_H, 'MMSE Equalizer')
-% plot_time(t, mmse_h, 'Impulse Response of MMSE Equalizer with Noise Power 0.01', 'Amplitude');
+mmse1 = mmse1(16000:end-100);
+mmse2 = mmse2(16000:end-100);
 
-% mmse1 = apply_MMSE(h_channel, 0, Fs, filtered_sig1);
-% mmse2 = apply_MMSE(h_channel, 0, Fs, filtered_sig2);
-
-% eyediagram(mmse1, 32, 1, 16);
-% eyediagram(mmse2, 32, 1);
-
-
-
-
-
+eyediagram(mmse1, 32, 1, 16);
+eyediagram(mmse2, 32, 1);
