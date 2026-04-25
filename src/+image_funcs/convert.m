@@ -1,4 +1,3 @@
-
 %{
 Name: convert
 Purpose: Takes a processed image and converts it into a bit stream.
