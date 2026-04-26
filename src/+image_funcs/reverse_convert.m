@@ -7,13 +7,14 @@ Input: A matrix of bits
 Output: A 3D array of 8x8 DCT blocks.
 %}
 function image_array = reverse_convert(matrix, pad_rows, pad_cols)
-    int_vec = bi2de(matrix, 'left-msb');
+    int_vec = bi2de(matrix, 'left-msb') / 255;
 
     third_dim = (pad_rows * pad_cols) / 64;
 
-    blocks = reshape(int_vec, [8, 8, third_dim]);
+    blocks = reshape(int_vec, [third_dim, 8, 8]);
+    blocks = permute(blocks, [2, 3, 1]);
     blocks = reshape(blocks, [8, 8, pad_rows/8, pad_cols/8]);
-    blocks = permute(blocks, [1, 2, 3, 4]);
+    blocks = permute(blocks, [1, 3, 2, 4]);
     
     image_array = reshape(blocks, [pad_rows, pad_cols]);
 end
