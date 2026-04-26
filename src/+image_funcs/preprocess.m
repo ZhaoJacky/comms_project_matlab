@@ -3,9 +3,10 @@
 Name: preprocess
 Purpose: Takes the given image and preprocesses it.
 Input: Image that the user desires to preprocess.
-Output: A 3D array.
+Output: A 3D array, the linear scaling values, and the values used for
+padding the image.
 %}
-function preprocess = preprocess(file)
+function [preprocess, min_val, max_val, pad_rows, pad_cols] = preprocess(file)
     image = imread(file); % Reads the image into an array of type uint8.
 
     % Convert the image to grayscale if the image is in color.

@@ -34,7 +34,8 @@ eyediagram(bits_hs, 32, 1, 16);
 eyediagram(bits_srrc, 32, 1);
 
 % Pass the modulated signals through the channel
-pad = ceil(length(h_channel)/2);
+pad = length(h_channel);
+
 bits_hs_padded   = [zeros(1, pad), bits_hs,   zeros(1, pad)];
 bits_srrc_padded = [zeros(1, pad), bits_srrc, zeros(1, pad)];
 
