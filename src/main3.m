@@ -66,9 +66,9 @@ zf_filteredsig1 = conv(zf_h, filtered_sig1, 'same');
 zf_filteredsig2 = conv(zf_h, filtered_sig2, 'same');
 
 
-eyediagram(zf_filteredsig1, 32, 1, 16);
+eyediagram(zf_filteredsig1, 32, 1, 15);
 title('Eyediagram of Half-Sine After ZF-Equalizer');
-eyediagram(zf_filteredsig2, 32, 1);
+eyediagram(zf_filteredsig2, 32, 1, 31);
 title('Eyediagram of SRRC After ZF-Equalizer');
 
 % [mmse_h, t, mmse_H, mmse_f] = MMSE_equalizer(h_channel, 0, 2^16, Fs);
