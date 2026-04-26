@@ -3,16 +3,12 @@ Name: zeropad
 Purpose: Pads an array with zeros in order to reduce convolution
 transients.
 Inputs:
- * num_bits: desired bit array length [samples]
- * bits: bit array
+ * x: array to pad
+ * preamble: number of zeros to add in front of array
+ * postamble: number of zeros to add in back of array
 Outputs:
- * padded_bits: an array of zeropadded bits
+ * y: array after padding
 %}
-function padded_bits = zeropad(num_bits, bits)
-    pad_len = floor((num_bits - length(bits))/2);
-    padded_bits = [zeros(1, pad_len), bits, zeros(1, pad_len)];
-
-    if (mod(num_bits - length(bits), 2) == 1)
-        padded_bits = [0, padded_bits];
-    end
+function y = zeropad(x, preamble, postamble)
+    y = [zeros(1, preamble), x, zeros(1, postamble)];
 end
