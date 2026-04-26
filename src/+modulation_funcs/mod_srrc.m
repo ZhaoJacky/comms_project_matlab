@@ -5,20 +5,23 @@ Input: The SRRC pulse, the bit stream, the bit duration.
 Output: A SRRC modulated bit stream.
 %}
 function [time_vec, mod_srrc_sig] = mod_srrc(srrc_sig, bits, T)
-    % Converts the bits to symbols.
     symbols = 2 * bits - 1;
-
-    % Creates an upsampled impulse train representing the symbols.
-    impulse_train = zeros(1, length(bits) * 32);
-    impulse_train(1:32:end) = symbols;
-
-    % Modulates the bit stream with the SRRC pulse.
+    
+    pad_symbols = ceil((length(srrc_sig)-1) / 2 / 32);
+    
+    % Random ±1 preamble and postamble
+    preamble  = 2*randi([0,1], 1, pad_symbols) - 1;
+    postamble = 2*randi([0,1], 1, pad_symbols) - 1;
+    all_symbols = [preamble, symbols, postamble];
+    
+    % Upsample to impulse train
+    impulse_train = zeros(1, length(all_symbols)*32);
+    impulse_train(1:32:end) = all_symbols;
+    
+    % Convolve and slice out only the region for real bits
     mod_srrc_sig = conv(impulse_train, srrc_sig, 'same');
-
-    % Trim the modulated signal to account for transients.
-    trim = floor((length(srrc_sig) - 1) / 2);
-    trim = floor(trim / 32) * 32;
-    mod_srrc_sig = mod_srrc_sig(trim+1:end-trim);
-
+    start_idx = pad_symbols*32 + 1;
+    mod_srrc_sig = mod_srrc_sig(start_idx : start_idx + length(bits)*32 - 1);
+    
     time_vec = linspace(0, length(bits)*T, length(mod_srrc_sig));
 end
