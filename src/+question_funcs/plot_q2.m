@@ -7,10 +7,10 @@ Inputs:
  * t2: time array for SRRC pulse [s]
  * g2: modulated bits for SRRC pulse [V]
 %}
-function [ ] = plot_q2(t1, g1, t2, g2)
+function [ ] = plot_q2(t1, g1, t2, g2, bits)
     import plot_funcs.*
-
-    title_fmt = "%s modulated bits";
-    plot_time(t1, g1, compose(title_fmt, "Half-sine"), "Amplitude");
-    plot_time(t2, g2, compose(title_fmt, "SRRC pulse function"), "Amplitude");
+    bit_str = num2str(bits);
+    title_fmt = "%s Modulated Bits: [%s]";
+    plot_time(t1, g1, compose(title_fmt, "Half-sine", bit_str), "Amplitude");
+    plot_time(t2, g2, compose(title_fmt, "SRRC", bit_str), "Amplitude");
 end

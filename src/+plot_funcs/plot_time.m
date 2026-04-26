@@ -10,7 +10,7 @@ Inputs:
 function [ ] = plot_time(t, h, title, ylabel)
     import plot_funcs.*
 
-    xlabels = {{"Time [s]"}};
+    xlabels = {{"Normalized Time (t/T)"}};
     ylabels = {{compose("%s [V]", ylabel)}};
     
     make_fig(1, 1, {{t}}, {{h}}, {{title}}, xlabels, ylabels);

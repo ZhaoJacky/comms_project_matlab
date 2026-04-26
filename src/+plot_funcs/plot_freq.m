@@ -19,7 +19,7 @@ function [ ] = plot_freq(f, H, title)
         {compose(title_fmt, "Phase", title)};
     };
 
-    xlabel = {"Frequency [Hz]"};
+    xlabel = {"Normalized Frequency (fT)"};
     xlabels = {xlabel, xlabel};
 
     ylabels = {

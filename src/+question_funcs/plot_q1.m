@@ -19,7 +19,7 @@ function [ ] = plot_q1(f, t1, x1, X1, t2, x2, X2)
     plot_time(t1, x1, compose(title_fmt, title), "Amplitude");
     plot_freq(f, X1, title);
 
-    title = "SRRC pulse function";
+    title = sprintf("SRRC pulse function (K=%d, alpha=%.2f)", 6, 0.5);
     plot_time(t2, x2, compose(title_fmt, title), "Amplitude");
     plot_freq(f, X2, title);
 end
