@@ -21,7 +21,7 @@ K = 6;
 
 h = [1, 1/2, 3/4, -2/7];
 
-[image, a, b, c, d] = preprocess('squares.jpg');
+[image, a, b, c, d] = preprocess('squares.jpg'); % or tufts.jpg
 
 image_array = convert(image);
 n_bits = length(image_array);
