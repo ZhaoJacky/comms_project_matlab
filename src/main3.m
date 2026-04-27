@@ -63,7 +63,7 @@ mmse2 = apply_MMSE(h_channel, 0, Fs, filtered_sig2);
 %mmse1 = mmse1(16000:end-100);
 %mmse2 = mmse2(16000:end-100);
 
-eyediagram(mmse1, 32, 1, 16);
+eyediagram(mmse1, 32, 1);
 title('Eyediagram of Half-Sine After MMSE Equalizer')
 eyediagram(mmse2, 32, 1);
 title('Eyediagram of SRRC After MMSE Equalizer')
