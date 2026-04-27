@@ -1,0 +1,19 @@
+%{
+Name: detector
+Purpose: Translates sampled output into detected bits.
+Inputs:
+ * sampled_output1: sampled mmse equalizer output for half-sine function
+ * sampled_output2: sampled mmse equalizer output for srrc function
+Outputs:
+ * detected_bits1: detected bits for half-sine function
+ * detected_bits2: detected bits for srrc function
+%}
+function [detected_bits1, detected_bits2] = detector(sampled_output1, sampled_output2)
+    mask1 = sampled_output1 > 0;
+    mask2 = sampled_output2 > 0;
+
+    detected_bits1 = zeros(length(sampled_output1));
+    detected_bits(mask1) = 1;
+    detected_bits2 = zeros(length(sampled_output2));
+    detected_bits2(mask2) = 1;
+end
