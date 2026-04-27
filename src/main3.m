@@ -25,7 +25,7 @@ bits = bitgen(1000, 42);
 [h_channel, H, h_freq] = channel(h, 32);
 % Pass the modulated signals through the channel
 % changed to full so the output isn't auto truncated
-received_signal1 = conv(bits_hs,   h_channel, 'full');
+received_signal1 = conv(bits_hs, h_channel, 'full');
 received_signal2 = conv(bits_srrc, h_channel, 'full');
 % Noise disabled for alignment testing
 % channel_noise_hs   = gen_noise(bits_hs,   0);
@@ -44,8 +44,8 @@ zf_h = zf_h(1:10000);
 zf_filteredsig1 = conv(zf_h, filtered_sig1, 'full');
 zf_filteredsig2 = conv(zf_h, filtered_sig2, 'full');
 
-fprintf('bits_hs length: %d\n', length(bits_hs));
-fprintf('bits_srrc length: %d\n', length(bits_srrc));
+zf_filteredsig1 = zf_filteredsig1(33:32032); % skip 1 bit delay (32), take 1000 bits
+zf_filteredsig2 = zf_filteredsig2(193:32192); % skip 6 bit delay (6*32), take 1000 bits
 
 fprintf('First 10 bits\n');
 [sampled_output1, sampled_output2] = sampler(zf_filteredsig1, zf_filteredsig2, T, Fs);
@@ -54,14 +54,14 @@ bits_row = double(bits(:).');
 fprintf('Original: %s\n', num2str(bits_row(1:10)));
 fprintf('HS: %s\n', num2str(detected_bits1(1:10)));
 fprintf('SRRC: %s\n', num2str(detected_bits2(1:10)));
-% Slice the middle half to get rid of transient
-% full outputs are now much longer than the original signal,
-% and the edges are dominated by filter ringing, not actual data
-mid_zf1 = zf_filteredsig1(round(end/4):round(3*end/4));
-mid_zf2 = zf_filteredsig2(round(end/4):round(3*end/4));
-eyediagram(mid_zf1, 32, 1, 16);
+fprintf('bits_hs length: %d\n', length(bits_hs));
+fprintf('bits_srrc length: %d\n', length(bits_srrc));
+fprintf('output 1: %d\n', length(zf_filteredsig1));
+fprintf('output 2: %d\n', length(zf_filteredsig2));
+
+eyediagram(zf_filteredsig1, 32, 1);
 title('Eyediagram of Half-Sine After ZF-Equalizer');
-eyediagram(mid_zf2, 32, 1);
+eyediagram(zf_filteredsig2, 32, 1);
 title('Eyediagram of SRRC After ZF-Equalizer');
 % [mmse_h, t, mmse_H, mmse_f] = MMSE_equalizer(h_channel, 0, 2^16, Fs);
 % % plot_freq(mmse_f, mmse_H, 'MMSE Equalizer')

@@ -11,10 +11,10 @@ Outputs:
 function [sampled_output1, sampled_output2] = sampler(mmse1, mmse2, T, Fs)
     sampled_output1 = mmse1(1:T*Fs:end);
     sampled_output2 = mmse2(1:T*Fs:end);
-    sampled_output1 = sampled_output1(2:end); % offset=1 1 bit delay
-    sampled_output2 = sampled_output2(7:end); % offset=6 which is 6 bit delay
+    % sampled_output1 = sampled_output1(2:end); % offset=1 1 bit delay
+    % sampled_output2 = sampled_output2(7:end); % offset=6 which is 6 bit delay
     sampled_output1 = sampled_output1(:).';
     sampled_output2 = sampled_output2(:).';
-    disp(sampled_output1)
-    disp(sampled_output2)
+    % disp(sampled_output1)
+    % disp(sampled_output2)
 end
