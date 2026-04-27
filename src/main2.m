@@ -106,7 +106,8 @@ import equalizer_funcs.*
 
 [image, a, b, c, d] = preprocess('tufts.jpg');
 image_array = convert(image);
-reshaped = reshape(image_array, [], 8);
+reshaped = reshape(image_array, 8, []);
+reshaped = permute(reshaped, [2, 1]);
 reconvert_img = reverse_convert(reshaped, c, d);
 image = postprocess(reconvert_img, a, b);
 

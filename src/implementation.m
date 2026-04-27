@@ -59,10 +59,6 @@ mmse2 = mmse2(193 : 192 + n_bits*32);
 
 [num_correct1, num_correct2] = compare_bits(image_array, detected_mmse1, detected_mmse2);
 
-% disp(n_bits);
-% disp(num_correct1);
-% disp(num_correct2);
-
 reconvert_img = reverse_convert(bitmatrix1, c, d);
 image = postprocess(reconvert_img, a, b);
 

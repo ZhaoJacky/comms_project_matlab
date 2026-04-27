@@ -13,7 +13,6 @@ function convert = convert(img)
     
     % Convert the column vector from integers to bits.
     bit_stm = int2bit(col_vec, 8);
-    bit_stm = reshape(bit_stm, 8, []).';
 
     % Flatten the bit stream into a row vector.
     convert = bit_stm(:)';
