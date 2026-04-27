@@ -24,6 +24,7 @@ h = [1, 1/2, 3/4, -2/7];
 [image, a, b, c, d] = preprocess('tufts.jpg');
 
 image_array = convert(image);
+n_bits = length(image_array);
 
 [time_vec1, bits_hs]   = mod_hs(x1, image_array, 1);
 [time_vec2, bits_srrc] = mod_srrc(x2, image_array, 1);
@@ -56,6 +57,8 @@ mmse2 = mmse2(193 : 192 + n_bits*32);
 [sampled_mmse1, sampled_mmse2] = sampler(mmse1, mmse2, T, Fs);
 [detected_mmse1, detected_mmse2] = detector(sampled_mmse1, sampled_mmse2);
 
-[num_correct1, num_correct2] = compare_bits(img_array, detected_mmse1, detected_mmse2);
+[num_correct1, num_correct2] = compare_bits(image_array, detected_mmse1, detected_mmse2);
+
+disp(n_bits);
 disp(num_correct1);
 disp(num_correct2);
