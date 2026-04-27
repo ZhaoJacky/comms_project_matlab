@@ -41,4 +41,17 @@ filtered_sig2 = conv(received_signal2, srrc, 'full');
 zf_filteredsig1 = conv(zf_h, filtered_sig1, 'full');
 zf_filteredsig2 = conv(zf_h, filtered_sig2, 'full');
 
+zf_filteredsig1 = zf_filteredsig1(33 : 32 + n_bits*32);
+zf_filteredsig2 = zf_filteredsig2(193 : 192 + n_bits*32);
 
+[sampled_output1, sampled_output2] = sampler(zf_filteredsig1, zf_filteredsig2, T, Fs);
+[detected_bits1, detected_bits2]   = detector(sampled_output1, sampled_output2);
+
+% mmse 
+mmse1 = apply_MMSE(h_channel, 0, Fs, filtered_sig1);
+mmse2 = apply_MMSE(h_channel, 0, Fs, filtered_sig2);
+mmse1 = mmse1(33 : 32 + n_bits*32);
+mmse2 = mmse2(193 : 192 + n_bits*32);
+
+[sampled_mmse1, sampled_mmse2] = sampler(mmse1, mmse2, T, Fs);
+[detected_mmse1, detected_mmse2] = detector(sampled_mmse1, sampled_mmse2);
