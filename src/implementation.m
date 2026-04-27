@@ -55,10 +55,16 @@ mmse1 = mmse1(33 : 32 + n_bits*32);
 mmse2 = mmse2(193 : 192 + n_bits*32);
 
 [sampled_mmse1, sampled_mmse2] = sampler(mmse1, mmse2, T, Fs);
-[detected_mmse1, detected_mmse2] = detector(sampled_mmse1, sampled_mmse2);
+[detected_mmse1, detected_mmse2, bitmatrix1, bitmatrix2] = detector(sampled_mmse1, sampled_mmse2);
 
 [num_correct1, num_correct2] = compare_bits(image_array, detected_mmse1, detected_mmse2);
 
-disp(n_bits);
-disp(num_correct1);
-disp(num_correct2);
+% disp(n_bits);
+% disp(num_correct1);
+% disp(num_correct2);
+
+reconvert_img = reverse_convert(bitmatrix1, c, d);
+image = postprocess(reconvert_img, a, b);
+
+imshow(image)
+
