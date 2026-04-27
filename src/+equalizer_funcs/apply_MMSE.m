@@ -16,5 +16,5 @@ function outputSig = apply_MMSE(channel_imp, noise_power, fs, signal)
     L = length(signal);
     [~, ~, mmse_H, ~] = MMSE_equalizer(channel_imp, noise_power, L, fs);
    
-    outputSig = conv(ifft(mmse_H(:).'), signal, 'same');
+    outputSig = conv(ifft(mmse_H(:).'), signal, 'full');
 end

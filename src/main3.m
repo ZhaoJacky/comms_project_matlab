@@ -48,18 +48,6 @@ zf_filteredsig2 = conv(zf_h, filtered_sig2, 'full');
 zf_filteredsig1 = zf_filteredsig1(33:32032); % skip 1 bit delay (32), take 1000 bits
 zf_filteredsig2 = zf_filteredsig2(193:32192); % skip 6 bit delay (6*32), take 1000 bits
 
-fprintf('First 10 bits\n');
-[sampled_output1, sampled_output2] = sampler(zf_filteredsig1, zf_filteredsig2, T, Fs);
-[detected_bits1, detected_bits2] = detector(sampled_output1, sampled_output2);
-bits_row = double(bits(:).');
-fprintf('Original: %s\n', num2str(bits_row(1:10)));
-fprintf('HS: %s\n', num2str(detected_bits1(1:10)));
-fprintf('SRRC: %s\n', num2str(detected_bits2(1:10)));
-fprintf('bits_hs length: %d\n', length(bits_hs));
-fprintf('bits_srrc length: %d\n', length(bits_srrc));
-fprintf('output 1: %d\n', length(zf_filteredsig1));
-fprintf('output 2: %d\n', length(zf_filteredsig2));
-
 eyediagram(zf_filteredsig1, 32, 1);
 title('Eyediagram of Half-Sine After ZF-Equalizer');
 eyediagram(zf_filteredsig2, 32, 1);
@@ -79,3 +67,20 @@ eyediagram(mmse1, 32, 1, 16);
 title('Eyediagram of Half-Sine After MMSE Equalizer')
 eyediagram(mmse2, 32, 1);
 title('Eyediagram of SRRC After MMSE Equalizer')
+
+% fprintf('First 10 bits\n');
+[sampled_output1, sampled_output2] = sampler(mmse1, mmse2, T, Fs);
+[detected_bits1, detected_bits2] = detector(sampled_output1, sampled_output2);
+bits_row = double(bits(:).');
+% fprintf('Original: %s\n', num2str(bits_row(1:10)));
+% fprintf('HS: %s\n', num2str(detected_bits1(2:11)));
+% fprintf('SRRC: %s\n', num2str(detected_bits2(7:16)));
+% fprintf('bits_hs length: %d\n', length(bits_hs));
+% fprintf('bits_srrc length: %d\n', length(bits_srrc));
+% fprintf('output 1: %d\n', length(zf_filteredsig1));
+% fprintf('output 2: %d\n', length(zf_filteredsig2));
+
+% [num_correct1, num_correct2] = compare_bits(bits, detected_bits1(2:1001), detected_bits2(7:1006));
+% disp(num_correct1)
+% disp(num_correct2)
+% close all;
