@@ -6,8 +6,8 @@ Output: A row vector representing the bit stream.
 %}
 function convert = convert(img)
 
-    img = double(img);
     % Reshape the image into a column vector.
+    img = double(img);
     col_vec = permute(img, [3, 1, 2]);
     col_vec = reshape(col_vec, [], 1);
     
