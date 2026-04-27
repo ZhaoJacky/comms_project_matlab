@@ -13,7 +13,7 @@ function [detected_bits1, detected_bits2] = detector(sampled_output1, sampled_ou
     mask2 = sampled_output2 > 0;
 
     detected_bits1 = zeros(length(sampled_output1));
-    detected_bits(mask1) = 1;
+    detected_bits1(mask1) = 1;
     detected_bits2 = zeros(length(sampled_output2));
     detected_bits2(mask2) = 1;
 end
