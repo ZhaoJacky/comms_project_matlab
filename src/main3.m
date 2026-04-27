@@ -71,8 +71,8 @@ title('Eyediagram of SRRC After MMSE Equalizer')
 
 % fprintf('First 10 bits\n');
 [sampled_output1, sampled_output2] = sampler(mmse1, mmse2, T, Fs);
-[detected_bits1, detected_bits2] = detector(sampled_output1, sampled_output2);
-bits_row = double(bits(:).');
+[detected_bits1, detected_bits2, bit_matrix1, bit_matrix2] = detector(sampled_output1, sampled_output2);
+%bits_row = double(bits(:).');
 % fprintf('Original: %s\n', num2str(bits_row(1:10)));
 % fprintf('HS: %s\n', num2str(detected_bits1(2:11)));
 % fprintf('SRRC: %s\n', num2str(detected_bits2(7:16)));
@@ -84,4 +84,4 @@ bits_row = double(bits(:).');
 % [num_correct1, num_correct2] = compare_bits(bits, detected_bits1(2:1001), detected_bits2(7:1006));
 % disp(num_correct1)
 % disp(num_correct2)
-% close all;
+%close all;
