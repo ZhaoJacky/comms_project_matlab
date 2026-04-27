@@ -7,7 +7,7 @@ Input: A matrix of bits
 Output: A 3D array of 8x8 DCT blocks.
 %}
 function image_array = reverse_convert(matrix, pad_rows, pad_cols)
-    int_vec = bi2de(matrix, 'left-msb') / 255;
+    int_vec = double(bit2int(matrix.', 8)) / 255;
 
     third_dim = (pad_rows * pad_cols) / 64;
 
