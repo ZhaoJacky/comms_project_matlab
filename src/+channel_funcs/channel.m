@@ -5,7 +5,7 @@ frequency response of the channel.
 Input: The coefficients of the impulse response and the samples 
 per bit rate
 Output: An up-sampled array of the impulse response and the frequency
-response of the channel.
+response of the channel (not unsampled).
 %}
 function [h_upsampled, H, f] = channel(h, samp_rate)
     % Upsample the coefficients based on the sampling rate
