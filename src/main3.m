@@ -6,6 +6,7 @@ import matched_filter_funcs.*
 import question_funcs.*
 import equalizer_funcs.*
 import detection_funcs.*
+close all;
 Fs = 32;
 N = 1024;
 T = 1;
@@ -63,17 +64,18 @@ eyediagram(zf_filteredsig1, 32, 1);
 title('Eyediagram of Half-Sine After ZF-Equalizer');
 eyediagram(zf_filteredsig2, 32, 1);
 title('Eyediagram of SRRC After ZF-Equalizer');
-% [mmse_h, t, mmse_H, mmse_f] = MMSE_equalizer(h_channel, 0, 2^16, Fs);
-% % plot_freq(mmse_f, mmse_H, 'MMSE Equalizer')
-% % plot_time(t, mmse_h, 'Impulse Response of MMSE Equalizer', 'Amplitude');
-%
-% mmse1 = apply_MMSE(h_channel, 0, Fs, filtered_sig1);
-% mmse2 = apply_MMSE(h_channel, 0, Fs, filtered_sig2);
-%
-% mmse1 = mmse1(16000:end-100);
-% mmse2 = mmse2(16000:end-100);
-%
-% % eyediagram(mmse1, 32, 1, 16);
-% % title('Eyediagram of Half-Sine After MMSE Equalizer')
-% % eyediagram(mmse2, 32, 1);
-% % title('Eyediagram of SRRC After MMSE Equalizer')
+
+[mmse_h, t, mmse_H, mmse_f] = MMSE_equalizer(h_channel, 0, 2^16, Fs);
+plot_freq(mmse_f, mmse_H, 'MMSE Equalizer')
+plot_time(t, mmse_h, 'Impulse Response of MMSE Equalizer', 'Amplitude');
+
+mmse1 = apply_MMSE(h_channel, 0, Fs, filtered_sig1);
+mmse2 = apply_MMSE(h_channel, 0, Fs, filtered_sig2);
+
+%mmse1 = mmse1(16000:end-100);
+%mmse2 = mmse2(16000:end-100);
+
+eyediagram(mmse1, 32, 1, 16);
+title('Eyediagram of Half-Sine After MMSE Equalizer')
+eyediagram(mmse2, 32, 1);
+title('Eyediagram of SRRC After MMSE Equalizer')
