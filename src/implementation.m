@@ -24,6 +24,7 @@ h = [1, 1/2, 3/4, -2/7];
 [image, a, b, c, d] = preprocess('tufts.jpg');
 
 image_array = convert(image);
+n_bits = length(image_array);
 
 [time_vec1, bits_hs]   = mod_hs(x1, image_array, 1);
 [time_vec2, bits_srrc] = mod_srrc(x2, image_array, 1);
