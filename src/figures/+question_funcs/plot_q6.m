@@ -9,5 +9,8 @@ Inputs:
 %}
 function [ ] = plot_q6(Fs, T, h1, h2)
     eyediagram(h1, Fs, T, Fs/2);
+    title("Channel output for half-sine function")
+
     eyediagram(h2, Fs, T);
+    title("Channel output for SRRC function")
 end

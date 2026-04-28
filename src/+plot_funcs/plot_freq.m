@@ -11,7 +11,7 @@ function [ ] = plot_freq(f, H, title)
     import plot_funcs.*
 
     x = {{f}, {f}};
-    y = {{20*log10(abs(H))}, {unwrap(angle(H))}};
+    y = {{20*log10(abs(H))}, {angle(H)}};
 
     title_fmt = "%s response of %s";
     titles = {

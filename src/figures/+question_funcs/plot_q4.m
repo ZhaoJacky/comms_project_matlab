@@ -9,5 +9,8 @@ Inputs:
 %}
 function [ ] = plot_q4(Fs, T, g1, g2)
     eyediagram(g1, Fs, T, Fs/2);
+    title("Half-sine pulse modulated bits");
+
     eyediagram(g2, Fs, T);
+    title("SRRC pulse modulated bits");
 end
