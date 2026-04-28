@@ -28,13 +28,12 @@ h2 = [1, 0.4365, 0.1905, 0.0832, 0, 0.0158, 0, 0.003];
 
 image_array = convert(image);
 n_bits = length(image_array);
-disp(n_bits);
 
 [time_vec1, bits_hs]   = mod_hs(x1, image_array, 1);
 [time_vec2, bits_srrc] = mod_srrc(x2, image_array, 1);
 
-[h_channel, H, h_freq] = channel(h1, 32);
-% plot_freq(h_freq, H, 'Outdoor Channel');
+[h_channel, H, h_freq] = channel(h1, 32); % or h and h2
+% plot_freq(h_freq, H, 'Outdoor Channel'); % or Indoor Channe;
 
 gain1 = sum(abs(h1).^2);
 gain2 = sum(abs(h2).^2);
@@ -43,10 +42,11 @@ disp(gain1);
 disp(gain2);
 
 % sweep for q14
+
 %noise_list = [0, 0.001, 0.01, 0.05, 0.1, 0.3];
+
 % sweep for q15
 noise_list = [0, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08, 0.1];
-%just so we dont display always
 figure_noise = [0, 0.01, 0.05, 0.1];
 
 % for k = 1:length(noise_list)
@@ -129,6 +129,10 @@ figure_noise = [0, 0.01, 0.05, 0.1];
 received_signal1 = conv(bits_hs, h_channel, 'full');
 received_signal2 = conv(bits_srrc, h_channel, 'full');
 
+noise = gen_noise(received_signal1, 0.1);
+received_signal1 = received_signal1 + noise;
+received_signal2 = received_signal2 + noise;
+
 filtered_sig1 = conv(received_signal1, hs,   'full');
 filtered_sig2 = conv(received_signal2, srrc, 'full');
 
@@ -141,22 +145,24 @@ zf_filteredsig1 = zf_filteredsig1(33 : 32 + n_bits*32);
 zf_filteredsig2 = zf_filteredsig2(193 : 192 + n_bits*32);
 
 [sampled_output1, sampled_output2] = sampler(zf_filteredsig1, zf_filteredsig2, T, Fs);
-[detected_bits1, detected_bits2]   = detector(sampled_output1, sampled_output2);
+[detected_bits1, detected_bits2, bitmatrix1, bitmatrix2]   = detector(sampled_output1, sampled_output2);
 
 % mmse 
-mmse1 = apply_MMSE(h_channel, 0.01, Fs, filtered_sig1);
-mmse2 = apply_MMSE(h_channel, 0.01, Fs, filtered_sig2);
+mmse1 = apply_MMSE(h_channel, 0.1, Fs, filtered_sig1);
+mmse2 = apply_MMSE(h_channel, 0.1, Fs, filtered_sig2);
 mmse1 = mmse1(33 : 32 + n_bits*32);
 mmse2 = mmse2(193 : 192 + n_bits*32);
 
 [sampled_mmse1, sampled_mmse2] = sampler(mmse1, mmse2, T, Fs);
-[detected_mmse1, detected_mmse2, bitmatrix1, bitmatrix2] = detector(sampled_mmse1, sampled_mmse2);
+[detected_mmse1, detected_mmse2, bitmatrix3, bitmatrix4] = detector(sampled_mmse1, sampled_mmse2);
 
 [num_correct1, num_correct2] = compare_bits(image_array, detected_mmse1, detected_mmse2);
 
-reconvert_img = reverse_convert(bitmatrix1, c, d);
+% bitmatrix1 = half-sine ZF
+% bitmatrix2 = SRRC ZF
+% bitmatrix3 = half-sine MMSE
+% bitmatrix4 = SRRC MMSE
+reconvert_img = reverse_convert(bitmatrix4, c, d);
 image = postprocess(reconvert_img, a, b);
 
-imshow(image)
-
-
+imshow(image);
