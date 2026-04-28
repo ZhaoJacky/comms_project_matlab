@@ -3,10 +3,11 @@ import channel_funcs.*
 import modulation_funcs.*
 import plot_funcs.*
 import matched_filter_funcs.*
-import question_funcs.*
 import equalizer_funcs.*
 import detection_funcs.*
-
+addpath('calcs')
+addpath('figures')
+import question_funcs.*
 
 Fs = 32;
 N = 1024;
@@ -125,7 +126,6 @@ figure_noise = [0, 0.01, 0.05, 0.1];
 %     % title(sprintf('SRRC, noise = %g', noise));
 % end
 
-
 received_signal1 = conv(bits_hs, h_channel, 'full');
 received_signal2 = conv(bits_srrc, h_channel, 'full');
 
@@ -144,8 +144,8 @@ zf_filteredsig2 = zf_filteredsig2(193 : 192 + n_bits*32);
 [detected_bits1, detected_bits2]   = detector(sampled_output1, sampled_output2);
 
 % mmse 
-mmse1 = apply_MMSE(h_channel, 0, Fs, filtered_sig1);
-mmse2 = apply_MMSE(h_channel, 0, Fs, filtered_sig2);
+mmse1 = apply_MMSE(h_channel, 0.01, Fs, filtered_sig1);
+mmse2 = apply_MMSE(h_channel, 0.01, Fs, filtered_sig2);
 mmse1 = mmse1(33 : 32 + n_bits*32);
 mmse2 = mmse2(193 : 192 + n_bits*32);
 
@@ -158,4 +158,5 @@ reconvert_img = reverse_convert(bitmatrix1, c, d);
 image = postprocess(reconvert_img, a, b);
 
 imshow(image)
+
 
