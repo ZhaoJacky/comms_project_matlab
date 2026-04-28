@@ -3,6 +3,8 @@
 %          play a direct role in the full implementation of the simulated
 %          communication system.
 
+addpath('calcs')
+addpath('figures')
 import question_funcs.*
 import modulation_funcs.*
 import equalizer_funcs.*
